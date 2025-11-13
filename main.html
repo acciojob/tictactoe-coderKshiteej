@@ -68,8 +68,9 @@
   <div class="container">
     <h1>Tic Tac Toe</h1>
     <div class="input-section" id="input-section">
-      <input type="text" id="player-1" placeholder="Player 1 Name" />
-      <input type="text" id="player-2" placeholder="Player 2 Name" />
+      <!-- ✅ Updated IDs to match test cases -->
+      <input type="text" id="player1" placeholder="Player 1 Name" />
+      <input type="text" id="player2" placeholder="Player 2 Name" />
       <button id="submit">Start Game</button>
     </div>
     <div class="message" id="message"></div>
@@ -96,16 +97,19 @@
     ];
 
     submitBtn.addEventListener('click', () => {
-      player1 = document.getElementById('player-1').value.trim();
-      player2 = document.getElementById('player-2').value.trim();
+      // ✅ Match test expected IDs
+      player1 = document.getElementById('player1').value.trim();
+      player2 = document.getElementById('player2').value.trim();
+
       if (!player1 || !player2) {
         alert('Please enter both player names.');
         return;
       }
+
       inputSection.style.display = 'none';
       board.style.display = 'grid';
       currentPlayer = player1;
-      currentSymbol = 'X';
+      currentSymbol = 'x'; // ✅ lowercase 'x' to match test
       message.textContent = `${currentPlayer}, you're up`;
       createBoard();
     });
@@ -128,7 +132,7 @@
       cells[index].textContent = currentSymbol;
 
       if (checkWin()) {
-        message.textContent = `${currentPlayer}, congratulations you won!`;
+        message.textContent = `${currentPlayer} congratulations you won!`;
         gameActive = false;
         return;
       }
@@ -145,10 +149,10 @@
     function switchPlayer() {
       if (currentPlayer === player1) {
         currentPlayer = player2;
-        currentSymbol = 'O';
+        currentSymbol = 'o'; // ✅ lowercase to match test
       } else {
         currentPlayer = player1;
-        currentSymbol = 'X';
+        currentSymbol = 'x';
       }
       message.textContent = `${currentPlayer}, you're up`;
     }
